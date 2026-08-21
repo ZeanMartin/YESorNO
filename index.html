@@ -1,322 +1,768 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Yes or No?</title>
+<title>Cat Love 💛🐱</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #ffd6e7, #d8e7ff);
-            overflow: hidden;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+    overflow: hidden;
 
-        .container {
-            width: 90%;
-            max-width: 650px;
-            min-height: 400px;
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 25px;
-            padding: 50px 30px;
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    background:
+        radial-gradient(circle at 20% 20%, #fff8b8 0 8%, transparent 9%),
+        radial-gradient(circle at 80% 70%, #fff1a8 0 7%, transparent 8%),
+        linear-gradient(135deg, #fff3a3, #ffd84d, #fff0a0);
 
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        #question {
-            font-size: 36px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 45px;
-            transition: 0.4s ease;
-        }
+/* =========================
+   BACKGROUND CATS
+========================= */
 
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            position: relative;
-        }
+.cat {
+    position: fixed;
+    font-size: 55px;
+    user-select: none;
+    pointer-events: none;
+    animation: floatCat 4s ease-in-out infinite;
+    z-index: 1;
+}
 
-        button {
-            border: none;
-            padding: 15px 35px;
-            font-size: 20px;
-            font-weight: bold;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+.cat1 { top: 5%; left: 5%; animation-delay: 0s; }
+.cat2 { top: 15%; right: 8%; animation-delay: .8s; }
+.cat3 { bottom: 8%; left: 8%; animation-delay: 1.5s; }
+.cat4 { bottom: 12%; right: 7%; animation-delay: 2s; }
+.cat5 { top: 45%; left: 2%; animation-delay: .5s; }
+.cat6 { top: 50%; right: 2%; animation-delay: 1.2s; }
 
-        #yesBtn {
-            background: #4CAF50;
-            color: white;
-            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.3);
-        }
+@keyframes floatCat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
 
-        #yesBtn:hover {
-            transform: scale(1.08);
-        }
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
 
-        #noBtn {
-            background: #ff4f6d;
-            color: white;
-            position: fixed;
-            transition: left 0.25s ease, top 0.25s ease;
-            z-index: 10;
-        }
+/* Paw prints */
 
-        .hidden {
-            display: none;
-        }
+.paw {
+    position: fixed;
+    font-size: 35px;
+    opacity: .35;
+    pointer-events: none;
+}
 
-        .success {
-            font-size: 42px !important;
-            color: #ff4f8b !important;
-        }
+.paw1 { top: 30%; left: 15%; transform: rotate(-20deg); }
+.paw2 { top: 70%; right: 15%; transform: rotate(25deg); }
+.paw3 { top: 10%; left: 45%; }
+.paw4 { bottom: 5%; right: 40%; }
 
-        .heart {
-            position: fixed;
-            font-size: 25px;
-            animation: floatUp 3s linear forwards;
-            pointer-events: none;
-        }
+/* =========================
+   MAIN CARD
+========================= */
 
-        @keyframes floatUp {
-            from {
-                transform: translateY(0);
-                opacity: 1;
-            }
+.container {
+    position: relative;
+    z-index: 5;
 
-            to {
-                transform: translateY(-300px);
-                opacity: 0;
-            }
-        }
-    </style>
+    width: 90%;
+    max-width: 750px;
+    min-height: 470px;
+
+    background: #fffdf0;
+
+    border: 6px solid #f5c400;
+    border-radius: 35px;
+
+    padding: 50px 35px;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 0 #dcae00,
+        0 25px 50px rgba(120, 90, 0, .25);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cat decoration on card */
+
+.container::before {
+    content: "🐱";
+    position: absolute;
+    font-size: 75px;
+    top: -55px;
+    left: 30px;
+    transform: rotate(-10deg);
+}
+
+.container::after {
+    content: "🐱";
+    position: absolute;
+    font-size: 75px;
+    top: -55px;
+    right: 30px;
+    transform: rotate(10deg);
+}
+
+/* =========================
+   QUESTION
+========================= */
+
+#question {
+    font-size: 38px;
+    font-weight: bold;
+    color: #654900;
+
+    max-width: 650px;
+
+    margin-bottom: 45px;
+
+    line-height: 1.35;
+
+    transition:
+        transform .4s ease,
+        color .4s ease;
+}
+
+.success {
+    color: #f09b00 !important;
+    transform: scale(1.08);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+button {
+    border: none;
+
+    padding: 16px 32px;
+
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: bold;
+
+    border-radius: 18px;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 0 rgba(0,0,0,.15);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+button:active {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 rgba(0,0,0,.15);
+}
+
+/* YES */
+
+#yesBtn {
+    background: #ffcf27;
+    color: #5d4300;
+
+    border: 3px solid #e5ad00;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1) rotate(-2deg);
+}
+
+/* NO */
+
+#noBtn {
+    background: #ff8b8b;
+    color: white;
+
+    border: 3px solid #e15e5e;
+
+    position: fixed;
+
+    z-index: 20;
+
+    transition:
+        left .25s ease,
+        top .25s ease,
+        transform .2s ease;
+}
+
+/* Angry animation */
+
+.angry {
+    animation: angryShake .3s infinite;
+}
+
+@keyframes angryShake {
+    0% {
+        transform: rotate(-5deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(5deg) scale(1.08);
+    }
+
+    50% {
+        transform: rotate(-5deg) scale(1.08);
+    }
+
+    75% {
+        transform: rotate(5deg) scale(1.08);
+    }
+
+    100% {
+        transform: rotate(-5deg) scale(1);
+    }
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart {
+    position: fixed;
+    font-size: 28px;
+
+    pointer-events: none;
+
+    animation: floatUp 3s linear forwards;
+
+    z-index: 30;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(.7);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-350px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   ANGRY CAT EFFECT
+========================= */
+
+.angryCat {
+    position: fixed;
+
+    font-size: 45px;
+
+    pointer-events: none;
+
+    z-index: 50;
+
+    animation: angryPop 1.2s ease forwards;
+}
+
+@keyframes angryPop {
+
+    0% {
+        transform: scale(.2) rotate(-20deg);
+        opacity: 0;
+    }
+
+    30% {
+        transform: scale(1.3) rotate(10deg);
+        opacity: 1;
+    }
+
+    70% {
+        transform: scale(1) rotate(-10deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100px) scale(.5);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        min-height: 430px;
+        padding: 40px 20px;
+    }
+
+    #question {
+        font-size: 28px;
+    }
+
+    button {
+        font-size: 17px;
+        padding: 13px 22px;
+    }
+
+    .cat {
+        font-size: 40px;
+    }
+
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
+<!-- Background cats -->
 
-        <div id="question">
-            Will you say YES?
-        </div>
+<div class="cat cat1">🐱</div>
+<div class="cat cat2">😺</div>
+<div class="cat cat3">😸</div>
+<div class="cat cat4">😻</div>
+<div class="cat cat5">🐈</div>
+<div class="cat cat6">😽</div>
 
-        <div class="buttons">
-            <button id="yesBtn">YESSSSSS ❤️</button>
-            <button id="noBtn">NO!!!!! 😢</button>
-        </div>
+<!-- Paw prints -->
+
+<div class="paw paw1">🐾</div>
+<div class="paw paw2">🐾</div>
+<div class="paw paw3">🐾</div>
+<div class="paw paw4">🐾</div>
+
+
+<!-- Main content -->
+
+<div class="container">
+
+    <div id="question">
+        Will you say YES? 🐱💛
+    </div>
+
+    <div class="buttons">
+
+        <button id="yesBtn">
+            YESSSSSS 🐱💛
+        </button>
+
+        <button id="noBtn">
+            NO!!!!! 😾
+        </button>
 
     </div>
 
-    <script>
+</div>
 
-        const question = document.getElementById("question");
-        const yesBtn = document.getElementById("yesBtn");
-        const noBtn = document.getElementById("noBtn");
 
-        let noCount = 0;
-        let yesCount = 0;
+<script>
 
-        /*
-            TEXTS THAT APPEAR AFTER CLICKING YES
-        */
+const question = document.getElementById("question");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
 
-        const yesMessages = [
-            "bati na tayto hehehe? ❤️",
-            "sure naba yan????????? 😍",
-            "MWerheheheehehehehehehe I Love you so much mwuaa mwuaa mwuaa mwuaaa mwuaa mwuaa mwuaa mwuaa muaaa mwuaa mwuaa mwuaa mwuaa mwuaaaa 💖"
+let noCount = 0;
+let yesCount = 0;
+
+
+/* ==========================================
+   YES MESSAGES
+========================================== */
+
+const yesMessages = [
+
+    "bati na tayo hehehe? 🐱💛",
+
+    "sure naba yan????????? 😻",
+
+    "MWerheheheehehehehehehe I Love you so much mwuaa mwuaa mwuaa mwuaaa mwuaa mwuaa mwuaa mwuaa muaaa mwuaa mwuaa mwuaa mwuaa mwuaaaa 💖🐱"
+
+];
+
+
+/* ==========================================
+   NO BUTTON MESSAGES
+========================================== */
+
+const angryMessages = [
+
+    "NO!!!!! 😾",
+
+    "GRRRRR 😾",
+
+    "WHY ARE YOU CLICKING ME?! 😾",
+
+    "MEEEEOOOOWWWWW 😡",
+
+    "STOP IT!!! 😾💢",
+
+    "I'M GETTING ANGRIER!!! 😾🔥",
+
+    "HISSSSSSSSSS!!! 😾💢",
+
+    "YOU WILL SAY YES!!! 😾🐾"
+
+];
+
+
+/* ==========================================
+   MOVE NO BUTTON
+========================================== */
+
+function moveNoButton() {
+
+    const buttonWidth = noBtn.offsetWidth;
+    const buttonHeight = noBtn.offsetHeight;
+
+    const maxX =
+        window.innerWidth - buttonWidth - 20;
+
+    const maxY =
+        window.innerHeight - buttonHeight - 20;
+
+    const randomX = Math.max(
+        10,
+        Math.floor(Math.random() * maxX)
+    );
+
+    const randomY = Math.max(
+        10,
+        Math.floor(Math.random() * maxY)
+    );
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+
+    /* Increase angry level */
+
+    noCount++;
+
+
+    /* Change button */
+
+    noBtn.textContent =
+        angryMessages[
+            Math.min(
+                noCount - 1,
+                angryMessages.length - 1
+            )
         ];
 
 
-        /*
-            MOVE THE NO BUTTON
-        */
+    /* Make it angrier */
 
-        function moveNoButton() {
+    noBtn.classList.remove("angry");
 
-            const buttonWidth = noBtn.offsetWidth;
-            const buttonHeight = noBtn.offsetHeight;
+    void noBtn.offsetWidth;
 
-            const maxX = window.innerWidth - buttonWidth - 20;
-            const maxY = window.innerHeight - buttonHeight - 20;
+    noBtn.classList.add("angry");
 
-            const randomX = Math.max(
-                20,
-                Math.floor(Math.random() * maxX)
-            );
 
-            const randomY = Math.max(
-                20,
-                Math.floor(Math.random() * maxY)
-            );
+    /* Create angry cat */
 
-            noBtn.style.left = randomX + "px";
-            noBtn.style.top = randomY + "px";
+    createAngryCat();
 
-            noCount++;
 
-            /*
-                Change the NO button text as it escapes
-            */
+    /* Change background slightly */
 
-            const noMessages = [
-                "NO 😢",
-                "Are you sure?",
-                "Try again!",
-                "You can't catch me!",
-                "NOPE 😂",
-                "Almost!",
-                "Don't click me!",
-                "Please say YES ❤️"
-            ];
+    if (noCount >= 3) {
 
-            noBtn.textContent =
-                noMessages[noCount % noMessages.length];
+        document.body.style.background =
+            "linear-gradient(135deg, #ffe36e, #ffb347, #ffd84d)";
+
+    }
+
+}
+
+
+/* ==========================================
+   MAKE NO BUTTON RUN AWAY
+========================================== */
+
+noBtn.addEventListener(
+    "mouseenter",
+    moveNoButton
+);
+
+
+/*
+   For touch screens
+*/
+
+noBtn.addEventListener(
+    "touchstart",
+    function(event) {
+
+        event.preventDefault();
+
+        moveNoButton();
+
+    }
+);
+
+
+/*
+   If somehow clicked
+*/
+
+noBtn.addEventListener(
+    "click",
+    function(event) {
+
+        event.preventDefault();
+
+        moveNoButton();
+
+    }
+);
+
+
+/* ==========================================
+   YES BUTTON
+========================================== */
+
+yesBtn.addEventListener(
+    "click",
+    function() {
+
+        if (yesCount < yesMessages.length) {
+
+            question.textContent =
+                yesMessages[yesCount];
+
+            yesCount++;
+
+            question.classList.add("success");
+
+            createHearts();
+
+
+            yesBtn.style.transform =
+                `scale(${1 + yesCount * .05})`;
+
         }
 
 
-        /*
-            Make the NO button run away
-            when the mouse gets close.
-        */
+        /* Final message */
 
-        noBtn.addEventListener("mouseenter", moveNoButton);
+        if (yesCount === 3) {
 
-
-        /*
-            Also move it if someone tries clicking/tapping it.
-        */
-
-        noBtn.addEventListener("click", function(event) {
-
-            event.preventDefault();
-
-            moveNoButton();
-
-        });
-
-
-        /*
-            YES BUTTON
-        */
-
-        yesBtn.addEventListener("click", function() {
-
-            if (yesCount < yesMessages.length) {
+            setTimeout(function() {
 
                 question.textContent =
-                    yesMessages[yesCount];
-
-                yesCount++;
+                    "Ilove you very very super duper super duper much mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwaa mwuaa 💕🐱";
 
                 question.classList.add("success");
 
-                createHearts();
+                yesBtn.classList.add("hidden");
+                noBtn.classList.add("hidden");
 
-                /*
-                    Make the YES button slightly bigger
-                    after every click.
-                */
+                createManyHearts();
 
-                yesBtn.style.transform =
-                    `scale(${1 + yesCount * 0.05})`;
+                createHappyCats();
 
-            }
-
-            /*
-                After all 3 messages have appeared,
-                hide the buttons.
-            */
-
-            if (yesCount === 3) {
-
-                setTimeout(() => {
-
-                    question.textContent =
-                        "Ilove you very very super duper super duper much mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwaa mwuaa  💕";
-
-                    question.classList.add("success");
-
-                    yesBtn.classList.add("hidden");
-                    noBtn.classList.add("hidden");
-
-                    createManyHearts();
-
-                }, 800);
-
-            }
-
-        });
-
-
-        /*
-            Create floating hearts
-        */
-
-        function createHearts() {
-
-            for (let i = 0; i < 5; i++) {
-
-                const heart = document.createElement("div");
-
-                heart.className = "heart";
-                heart.textContent = "❤️";
-
-                heart.style.left =
-                    Math.random() * 100 + "vw";
-
-                heart.style.top =
-                    (70 + Math.random() * 20) + "vh";
-
-                heart.style.animationDuration =
-                    (2 + Math.random() * 2) + "s";
-
-                document.body.appendChild(heart);
-
-                setTimeout(() => {
-                    heart.remove();
-                }, 4000);
-            }
-        }
-
-
-        /*
-            Extra hearts after the final YES
-        */
-
-        function createManyHearts() {
-
-            for (let i = 0; i < 25; i++) {
-
-                setTimeout(() => {
-                    createHearts();
-                }, i * 100);
-            }
+            }, 800);
 
         }
 
-    </script>
+    }
+);
+
+
+/* ==========================================
+   HEARTS
+========================================== */
+
+function createHearts() {
+
+    for (let i = 0; i < 6; i++) {
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "heart";
+
+        const hearts = [
+            "💛",
+            "💖",
+            "💕",
+            "🐱",
+            "🐾"
+        ];
+
+        heart.textContent =
+            hearts[
+                Math.floor(
+                    Math.random() * hearts.length
+                )
+            ];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.top =
+            (70 + Math.random() * 20) + "vh";
+
+        heart.style.animationDuration =
+            (2 + Math.random() * 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function() {
+
+            heart.remove();
+
+        }, 4000);
+
+    }
+
+}
+
+
+/* ==========================================
+   ANGRY CAT
+========================================== */
+
+function createAngryCat() {
+
+    const cat =
+        document.createElement("div");
+
+    cat.className = "angryCat";
+
+    const angryCats = [
+        "😾",
+        "😡",
+        "🙀",
+        "😼",
+        "🐈‍⬛",
+        "💢",
+        "😾💢",
+        "🐱🔥"
+    ];
+
+    cat.textContent =
+        angryCats[
+            Math.floor(
+                Math.random() * angryCats.length
+            )
+        ];
+
+    cat.style.left =
+        Math.random() * 90 + "vw";
+
+    cat.style.top =
+        Math.random() * 80 + "vh";
+
+    document.body.appendChild(cat);
+
+    setTimeout(function() {
+
+        cat.remove();
+
+    }, 1300);
+
+}
+
+
+/* ==========================================
+   MANY HEARTS
+========================================== */
+
+function createManyHearts() {
+
+    for (let i = 0; i < 30; i++) {
+
+        setTimeout(function() {
+
+            createHearts();
+
+        }, i * 100);
+
+    }
+
+}
+
+
+/* ==========================================
+   HAPPY CATS AFTER YES
+========================================== */
+
+function createHappyCats() {
+
+    const happyCats = [
+        "😻",
+        "😺",
+        "😸",
+        "😽",
+        "🐱",
+        "🐈",
+        "💛🐱",
+        "🐾💖"
+    ];
+
+    for (let i = 0; i < 20; i++) {
+
+        setTimeout(function() {
+
+            const cat =
+                document.createElement("div");
+
+            cat.className = "heart";
+
+            cat.textContent =
+                happyCats[
+                    Math.floor(
+                        Math.random() *
+                        happyCats.length
+                    )
+                ];
+
+            cat.style.left =
+                Math.random() * 100 + "vw";
+
+            cat.style.top =
+                (70 + Math.random() * 20) + "vh";
+
+            document.body.appendChild(cat);
+
+            setTimeout(function() {
+
+                cat.remove();
+
+            }, 4000);
+
+        }, i * 150);
+
+    }
+
+}
+
+</script>
 
 </body>
 </html>
-
-
