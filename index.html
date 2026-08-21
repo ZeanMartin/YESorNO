@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yes or No?</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #d8e7ff);
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            min-height: 400px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #question {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 45px;
+            transition: 0.4s ease;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            position: relative;
+        }
+
+        button {
+            border: none;
+            padding: 15px 35px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #yesBtn {
+            background: #4CAF50;
+            color: white;
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.08);
+        }
+
+        #noBtn {
+            background: #ff4f6d;
+            color: white;
+            position: fixed;
+            transition: left 0.25s ease, top 0.25s ease;
+            z-index: 10;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success {
+            font-size: 42px !important;
+            color: #ff4f8b !important;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 25px;
+            animation: floatUp 3s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-300px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div id="question">
+            Will you say YES?
+        </div>
+
+        <div class="buttons">
+            <button id="yesBtn">YESSSSSS ❤️</button>
+            <button id="noBtn">NO!!!!! 😢</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        const question = document.getElementById("question");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+
+        let noCount = 0;
+        let yesCount = 0;
+
+        /*
+            TEXTS THAT APPEAR AFTER CLICKING YES
+        */
+
+        const yesMessages = [
+            "bati na tayto hehehe? ❤️",
+            "sure naba yan????????? 😍",
+            "MWerheheheehehehehehehe I Love you so much mwuaa mwuaa mwuaa mwuaaa mwuaa mwuaa mwuaa mwuaa muaaa mwuaa mwuaa mwuaa mwuaa mwuaaaa 💖"
+        ];
+
+
+        /*
+            MOVE THE NO BUTTON
+        */
+
+        function moveNoButton() {
+
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
+
+            const maxX = window.innerWidth - buttonWidth - 20;
+            const maxY = window.innerHeight - buttonHeight - 20;
+
+            const randomX = Math.max(
+                20,
+                Math.floor(Math.random() * maxX)
+            );
+
+            const randomY = Math.max(
+                20,
+                Math.floor(Math.random() * maxY)
+            );
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+
+            noCount++;
+
+            /*
+                Change the NO button text as it escapes
+            */
+
+            const noMessages = [
+                "NO 😢",
+                "Are you sure?",
+                "Try again!",
+                "You can't catch me!",
+                "NOPE 😂",
+                "Almost!",
+                "Don't click me!",
+                "Please say YES ❤️"
+            ];
+
+            noBtn.textContent =
+                noMessages[noCount % noMessages.length];
+        }
+
+
+        /*
+            Make the NO button run away
+            when the mouse gets close.
+        */
+
+        noBtn.addEventListener("mouseenter", moveNoButton);
+
+
+        /*
+            Also move it if someone tries clicking/tapping it.
+        */
+
+        noBtn.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            moveNoButton();
+
+        });
+
+
+        /*
+            YES BUTTON
+        */
+
+        yesBtn.addEventListener("click", function() {
+
+            if (yesCount < yesMessages.length) {
+
+                question.textContent =
+                    yesMessages[yesCount];
+
+                yesCount++;
+
+                question.classList.add("success");
+
+                createHearts();
+
+                /*
+                    Make the YES button slightly bigger
+                    after every click.
+                */
+
+                yesBtn.style.transform =
+                    `scale(${1 + yesCount * 0.05})`;
+
+            }
+
+            /*
+                After all 3 messages have appeared,
+                hide the buttons.
+            */
+
+            if (yesCount === 3) {
+
+                setTimeout(() => {
+
+                    question.textContent =
+                        "Ilove you very very super duper super duper much mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwuaa mwaa mwuaa  💕";
+
+                    question.classList.add("success");
+
+                    yesBtn.classList.add("hidden");
+                    noBtn.classList.add("hidden");
+
+                    createManyHearts();
+
+                }, 800);
+
+            }
+
+        });
+
+
+        /*
+            Create floating hearts
+        */
+
+        function createHearts() {
+
+            for (let i = 0; i < 5; i++) {
+
+                const heart = document.createElement("div");
+
+                heart.className = "heart";
+                heart.textContent = "❤️";
+
+                heart.style.left =
+                    Math.random() * 100 + "vw";
+
+                heart.style.top =
+                    (70 + Math.random() * 20) + "vh";
+
+                heart.style.animationDuration =
+                    (2 + Math.random() * 2) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }
+        }
+
+
+        /*
+            Extra hearts after the final YES
+        */
+
+        function createManyHearts() {
+
+            for (let i = 0; i < 25; i++) {
+
+                setTimeout(() => {
+                    createHearts();
+                }, i * 100);
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
+
+
